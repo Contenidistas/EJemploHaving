@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Aprende HAVING en MySQL - Recurso Educativo Interactivo</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- ENCABEZADO PRINCIPAL (Se oculta en modo embed) -->
+  <header id="main-header" class="main-header">
+    <div class="header-content">
+      <div class="brand">
+        <span class="badge">UTU - Bachillerato Tecnológico</span>
+        <h1>HAVING en MySQL: Dominio de Filtros y Agregaciones</h1>
+        <p class="subtitle">Asignatura: Base de Datos | Licencia: Creative Commons BY 4.0</p>
+      </div>
+      <button id="btn-teacher-toggle" class="btn btn-secondary">
+        <span class="icon">⚙️</span> Vista Docente / Código iFrame
+      </button>
+    </div>
+  </header>
+
+  <!-- PANEL DOCENTE PARA COPIAR CÓDIGO IFRAME (Modal / Panel desplegable) -->
+  <section id="teacher-panel" class="teacher-panel hidden">
+    <div class="panel-card">
+      <div class="panel-header">
+        <h2>🛠️ Panel Docente: Códigos de Incrustación para CREA</h2>
+        <button id="btn-close-teacher" class="btn-close">&times;</button>
+      </div>
+      <p>Copiá y pegá el código HTML del módulo correspondiente dentro de una etiqueta de contenido en CREA (o cualquier LMS):</p>
+      <div id="iframe-snippets-container" class="snippets-grid">
+        <!-- Los iFrames se generan dinámicamente con app.js -->
+      </div>
+    </div>
+  </section>
+
+  <!-- NAVEGACIÓN ENTRE MÓDULOS (Se oculta en modo embed) -->
+  <nav id="main-nav" class="main-nav">
+    <div class="nav-container">
+      <span class="nav-label">Módulos de aprendizaje:</span>
+      <div id="nav-tabs" class="nav-tabs">
+        <!-- Generado dinámicamente -->
+      </div>
+    </div>
+  </nav>
+
+  <!-- CONTENEDOR PRINCIPAL DEL MÓDULO ACTIVO -->
+  <main id="app-container" class="app-container">
+    
+    <!-- HEADER DEL MÓDULO (Reducido/Adaptado en embed) -->
+    <section class="module-header-card">
+      <div class="module-meta">
+        <span id="mod-id-badge" class="badge-mod">Módulo 1</span>
+        <h2 id="mod-title">Cargando módulo...</h2>
+      </div>
+      <p id="mod-purpose" class="mod-purpose"></p>
+    </section>
+
+    <!-- CUADERNO DEL ESTUDIANTE: PASO 1 - PREGUNTA INICIAL -->
+    <section class="card step-card" id="step-1">
+      <div class="step-badge">Paso 1 de 4</div>
+      <h3 class="step-title">Cuaderno de Campo: Reflexión Inicial</h3>
+      <p class="step-instruction" id="mod-initial-question">¿Qué sé o qué pienso antes de comenzar?</p>
+      
+      <div class="form-group">
+        <label for="input-student-name">Nombre o Seudónimo (Opcional):</label>
+        <input type="text" id="input-student-name" placeholder="Ej: María González" class="form-input">
+      </div>
+
+      <div class="form-group">
+        <label for="initial-reflection">Tu respuesta inicial:</label>
+        <textarea id="initial-reflection" rows="3" class="form-textarea" placeholder="Escribí aquí lo que sabés o intuís antes de realizar las actividades..."></textarea>
+      </div>
+    </section>
+
+    <!-- ACTIVIDAD PRINCIPAL INTERACTIVA -->
+    <section class="card step-card" id="step-2">
+      <div class="step-badge">Paso 2 de 4</div>
+      <h3 class="step-title">Actividad Interactiva de Exploración</h3>
+      <div id="interactive-activity-container">
+        <!-- La actividad interactiva específica (m1, m2, m3, m4) se renderiza aquí -->
+      </div>
+      <div id="activity-feedback" class="feedback-box hidden"></div>
+    </section>
+
+    <!-- ACTIVIDAD DE TRANSFERENCIA -->
+    <section class="card step-card" id="step-3">
+      <div class="step-badge">Paso 3 de 4</div>
+      <h3 class="step-title">Desafío de Transferencia y Aplicación</h3>
+      <p id="transfer-description" class="step-instruction"></p>
+      <div id="transfer-container">
+        <!-- Interfaz de transferencia específica -->
+      </div>
+      <div id="transfer-feedback" class="feedback-box hidden"></div>
+    </section>
+
+    <!-- CUADERNO DEL ESTUDIANTE: PASO 4 - FINAL Y METACOGNICIÓN -->
+    <section class="card step-card" id="step-4">
+      <div class="step-badge">Paso 4 de 4</div>
+      <h3 class="step-title">Cierre del Cuaderno y Registro de Evidencia</h3>
+      
+      <div class="form-group">
+        <label for="mod-final-question" id="lbl-final-question" class="label-bold">Respuesta Final:</label>
+        <textarea id="final-reflection" rows="3" class="form-textarea" placeholder="¿Qué sabés o comprendés ahora después de realizar el recorrido?"></textarea>
+      </div>
+
+      <div class="form-group">
+        <label for="mod-meta-question" id="lbl-meta-question" class="label-bold">Reflexión Metacognitiva:</label>
+        <textarea id="meta-reflection" rows="3" class="form-textarea" placeholder="¿Qué cambió exactamente entre tu respuesta inicial y tu respuesta final?"></textarea>
+      </div>
+
+      <!-- BOTÓN DE DESCARGA DE CUADERNO -->
+      <div class="download-section">
+        <button id="btn-download-notebook" class="btn btn-primary btn-large">
+          📥 Descargar Cuaderno del Estudiante (.txt)
+        </button>
+        <p class="download-note">Descargá este archivo e ingresalo en la tarea correspondiente de CREA como evidencia de tu trabajo.</p>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- PIE DE PÁGINA (Se oculta en modo embed) -->
+  <footer id="main-footer" class="main-footer">
+    <div class="footer-content">
+      <p>Recurso Educativo Abierto (REA) - UTU Bachillerato Tecnológico en Informática / Base de Datos</p>
+      <p>Desarrollado bajo licencia Creative Commons Atribución 4.0 Internacional (CC BY 4.0)</p>
+    </div>
+  </footer>
+
+  <!-- CARGA DE SCRIPTS -->
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
